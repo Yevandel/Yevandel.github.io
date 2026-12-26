@@ -1238,7 +1238,7 @@ Object.freeze(VolantisRequest);
       box.id = 'waline';
       holder.appendChild(box);
     }
-    if (!box.querySelector('.wl-panel') && typeof pjax_waline === 'function') {
+    if (!box.querySelector('.wl-panel') && typeof Waline !== 'undefined' && typeof pjax_waline === 'function') {
       box.innerHTML = '';
       pjax_waline();
     }
