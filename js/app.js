@@ -1223,28 +1223,36 @@ const VolantisRequest = {
 Object.freeze(VolantisRequest);
 
 
-// Fix: Volantis layoutHelper appends a duplicate #waline on every pjax
-// navigation (clean defaults to false), so Waline inits the stale box and
-// the comment section renders in the wrong place. After each pjax switch,
-// drop duplicate boxes, keep the one inside #layoutHelper-comments, re-init.
-// Pjax itself and the music player are untouched.
+// Fix v2: ensure exactly one #waline inside #layoutHelper-comments after
+// every pjax switch; create/init it if missing. Pjax/music untouched.
 (function () {
   function fix() {
-    var boxes = document.querySelectorAll('#waline');
-    if (boxes.length <= 1) return;
-    var keep = document.querySelector('#layoutHelper-comments #waline') || boxes[boxes.length - 1];
-    boxes.forEach(function (b) { if (b !== keep) b.remove(); });
-    keep.innerHTML = '';
-    if (typeof pjax_waline === 'function') pjax_waline();
+    var holder = document.querySelector('#layoutHelper-comments');
+    if (!holder) return;
+    document.querySelectorAll('#waline').forEach(function (b) {
+      if (!holder.contains(b)) b.remove();
+    });
+    var box = holder.querySelector('#waline');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'waline';
+      holder.appendChild(box);
+    }
+    if (!box.querySelector('.wl-panel') && typeof pjax_waline === 'function') {
+      box.innerHTML = '';
+      pjax_waline();
+    }
   }
+  function schedule() { [100, 500, 1200].forEach(function (ms) { setTimeout(fix, ms); }); }
   function register() {
-    if (!window.volantis || !volantis.pjax || volantis.__walineFix) return false;
-    volantis.pjax.push(fix, 'waline-dedupe-fix');
-    volantis.__walineFix = true;
+    if (!window.volantis || !volantis.pjax || volantis.__walineFix2) return false;
+    volantis.pjax.push(schedule, 'waline-dedupe-fix2');
+    volantis.__walineFix2 = true;
     return true;
   }
   if (!register()) {
     var t = setInterval(function () { if (register()) clearInterval(t); }, 50);
     setTimeout(function () { clearInterval(t); }, 5000);
   }
+  schedule();
 })();
