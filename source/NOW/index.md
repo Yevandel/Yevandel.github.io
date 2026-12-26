@@ -38,7 +38,6 @@ It tastes like forgotten promises, or **_him_***.
 
 
 
- </div>
 
 <div style="text-align: right">
   <a href="/fragments/archive"><i>🎆所有瞬间🎆</i></a>
