@@ -14,7 +14,7 @@ favicon: /img/favicon.ico
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: https://www.yevandel.top
+url: https://www.yevandel.com
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
