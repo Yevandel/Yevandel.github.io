@@ -18,20 +18,14 @@ comment: false
 <table>
 <thead>
 <tr>
-<th align="center"><a href="/fragments/2027/">2027</a></th>
+<th align="center"><a href="/fragments/2027/">2027-ing</a></th>
 </tr>
 </thead>
 <tbody><tr>
-<td align="center"><a href="/fragments/2026/">2026</a></td>
+<td align="center"><a href="/fragments/2026/">2026-回归社会、适应社会</a></td>
 </tr>
 <tr>
-<td align="center"><a href="/fragments/2025/">2025</a></td>
-</tr>
-<tr>
-<td align="center"><a href="/fragments/2024/">2024-吃喝玩乐、情绪起伏</a></td>
-</tr>
-<tr>
-<td align="center"><a href="/fragments/2023/">2023-回归社会、适应社会</a></td>
+<td align="center"><a href="/fragments/2025/">2025-吃喝玩乐、情绪起伏</a></td>
 </tr>
 </tbody></table>
 
