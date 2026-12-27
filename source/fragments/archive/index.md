@@ -18,10 +18,16 @@ comment: false
 <table>
 <thead>
 <tr>
-<th align="center"><a href="/fragments/2025/">2025-ing</a></th>
+<th align="center"><a href="/fragments/2027/">2027</a></th>
 </tr>
 </thead>
 <tbody><tr>
+<td align="center"><a href="/fragments/2026/">2026</a></td>
+</tr>
+<tr>
+<td align="center"><a href="/fragments/2025/">2025</a></td>
+</tr>
+<tr>
 <td align="center"><a href="/fragments/2024/">2024-吃喝玩乐、情绪起伏</a></td>
 </tr>
 <tr>
